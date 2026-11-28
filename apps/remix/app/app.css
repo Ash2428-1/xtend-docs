@@ -1,5 +1,24 @@
 @import "@documenso/ui/styles/theme.css";
 
+/* Default Xtend XMP palette for recipient pages. Team branding can override these tokens. */
+@layer base {
+  body.documenso-branded {
+    --background: 0 0% 98.04%;
+    --foreground: 230 23.08% 15.29%;
+    --primary: 196.32 100% 46.86%;
+    --primary-foreground: 230 23.08% 15.29%;
+    --ring: 196.32 100% 46.86%;
+    --field-card: 196.32 90% 94%;
+    --field-card-border: 196.32 100% 46.86%;
+  }
+
+  .dark body.documenso-branded {
+    --background: 229.09 23.4% 9.22%;
+    --foreground: 0 0% 98.04%;
+    --field-card: 230 23.08% 15.29%;
+  }
+}
+
 /* Inter Variable Fonts */
 @font-face {
   font-family: "Inter";
