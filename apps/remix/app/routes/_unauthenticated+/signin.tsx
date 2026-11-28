@@ -116,19 +116,20 @@ export default function SignIn({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="w-screen max-w-lg px-4">
-      <div className="z-10 rounded-xl border border-border bg-neutral-100 p-6 dark:bg-background">
+      <div className="z-10 overflow-hidden rounded-xl border border-border bg-[#FAFAFA] p-6 [--primary:196.32_100%_46.86%] [--primary-foreground:230_23.08%_15.29%] [--ring:196.32_100%_46.86%] dark:bg-[#12141D] [&_button[type=submit]]:bg-primary">
+        <header className="-mx-6 -mt-6 mb-6 border-b-4 border-[#00AEEF] bg-[#1E2130] px-6 py-5 text-white">
+          <BrandingLogo className="mb-4 h-9 w-auto [&_tspan]:fill-[#00AEEF]" />
+          <h1 className="font-semibold text-2xl">Xtend Document Approval</h1>
+          <p className="mt-2 text-sm text-slate-200">
+            <Trans>Sign in to your account</Trans>
+          </p>
+        </header>
+
         {signupError && (
           <Alert variant="destructive" className="mb-4">
             <AlertDescription>{_(signupError)}</AlertDescription>
           </Alert>
         )}
-
-        <BrandingLogo className="mb-4 h-9 w-auto" />
-        <h1 className="font-semibold text-2xl">Xtend Document Approval</h1>
-        <p className="mt-2 text-muted-foreground text-sm">
-          <Trans>Sign in to your account</Trans>
-        </p>
-        <hr className="-mx-6 my-4" />
 
         <SignInForm
           isEmailPasswordSigninEnabled={isEmailPasswordSigninEnabled}
@@ -145,7 +146,7 @@ export default function SignIn({ loaderData }: Route.ComponentProps) {
               Don't have an account?{' '}
               <Link
                 to={returnTo ? `/signup?returnTo=${encodeURIComponent(returnTo)}` : '/signup'}
-                className="text-documenso-700 duration-200 hover:opacity-70"
+                className="text-[#006486] underline-offset-4 hover:underline dark:text-[#00AEEF]"
               >
                 Sign up
               </Link>
