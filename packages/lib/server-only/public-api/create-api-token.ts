@@ -22,7 +22,7 @@ type CreateApiTokenInput = {
 };
 
 export const createApiToken = async ({ userId, teamId, tokenName, expiresIn }: CreateApiTokenInput) => {
-  const apiToken = `api_${alphaid(16)}`;
+  const apiToken = `api_${alphaid(32)}`;
 
   const hashedToken = hashString(apiToken);
 

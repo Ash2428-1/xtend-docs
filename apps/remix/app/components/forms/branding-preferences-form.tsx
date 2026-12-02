@@ -311,6 +311,12 @@ export function BrandingPreferencesForm({
                           onChange={(e) => {
                             const file = e.target.files?.[0];
 
+                            if (file && !ZBrandingPreferencesFormSchema.shape.brandingLogo.safeParse(file).success) {
+                              onChange(file);
+                              void form.trigger('brandingLogo');
+                              return;
+                            }
+
                             if (file) {
                               if (previewUrl.startsWith('blob:')) {
                                 URL.revokeObjectURL(previewUrl);
