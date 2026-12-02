@@ -31,7 +31,7 @@ export default function EmbedPlaygroundPage() {
   const [token, setToken] = useState(() => searchParams.get('token') || '');
   const [externalId, setExternalId] = useState(() => searchParams.get('externalId') || '');
   const [mode, setMode] = useState<'create' | 'edit'>(
-    () => (searchParams.get('mode') as 'create' | 'edit') || 'create',
+    () => (searchParams.get('mode') === 'edit' ? 'edit' : 'create'),
   );
   const [envelopeId, setEnvelopeId] = useState(() => searchParams.get('envelopeId') || '');
   const [envelopeType, setEnvelopeType] = useState<'DOCUMENT' | 'TEMPLATE'>(
@@ -249,6 +249,11 @@ export default function EmbedPlaygroundPage() {
     const inputToken = overrideToken ?? token;
 
     if (!inputToken) {
+      return;
+    }
+
+    if (mode === 'edit' && !/^[a-zA-Z0-9_-]+$/.test(envelopeId)) {
+      setTokenError('Enter a valid envelope ID.');
       return;
     }
 

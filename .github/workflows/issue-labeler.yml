@@ -4,6 +4,9 @@ on:
   issues:
     types: [assigned]
 
+permissions:
+  issues: write
+
 jobs:
   label-when-assigned:
     runs-on: ubuntu-latest

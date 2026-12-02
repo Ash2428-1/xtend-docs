@@ -10,6 +10,9 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: read
+
 jobs:
   build_and_publish_platform_containers:
     name: Build and publish platform containers
